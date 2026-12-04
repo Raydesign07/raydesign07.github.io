@@ -764,6 +764,37 @@ html.calm #cx-ring{background:radial-gradient(circle,rgba(255,205,110,.45) 0%,rg
 @keyframes jwob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
 html.still .orb{animation:none!important}
 @media (prefers-reduced-motion:reduce){.orb{animation:none!important}}
+</style><style id="intro-css">
+html.intro .hero .k,html.intro .hero .hd,html.intro .hero .sub,html.intro .hero .cred,html.intro .hero .row,html.intro .hero .meta{opacity:0;animation:introUp .8s var(--ease) forwards}
+html.intro .hero .k{animation-delay:.1s}html.intro .hero .hd{animation-delay:.25s}html.intro .hero .sub{animation-delay:.55s}html.intro .hero .cred{animation-delay:.7s}html.intro .hero .row{animation-delay:.85s}html.intro .hero .meta{animation-delay:1s}
+html.intro .hero .wtabs,html.intro .hero .count{opacity:0;animation:introUp .7s var(--ease) 1.2s forwards}
+html.intro .note{animation:ndrop .95s cubic-bezier(.3,1.35,.5,1) both;animation-delay:calc(var(--i,0)*75ms + .5s)}
+html.intro .wall-ray{opacity:0;animation:introUp .7s var(--ease) 2s forwards}
+@keyframes introUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ndrop{0%{opacity:0;transform:translateY(-420px) rotate(calc(var(--r) * 5 + 18deg)) scale(1.08)}55%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1)}}
+</style><style id="open-css">
+#intro{position:fixed;inset:0;z-index:100000;background:var(--paper,#F6F4F1);display:grid;place-items:center;transition:opacity .8s ease,transform .8s var(--ease,ease);overflow:hidden}
+#intro.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#intro .wrap2{position:relative;display:inline-block;padding:clamp(18px,3.2vw,44px) clamp(26px,5vw,72px);text-align:center}
+#intro .nm{position:relative;display:inline-block;font-family:var(--display,system-ui);font-weight:650;font-size:clamp(2.4rem,9.6vw,8.4rem);line-height:1.05;letter-spacing:-.045em;color:var(--ink,#221C20);white-space:nowrap;opacity:0;transition:opacity .6s .15s;z-index:0}
+#intro.go .nm{opacity:1}
+#intro .hl{position:absolute;left:-2%;top:32%;height:44%;width:0;background:#F9E27A;mix-blend-mode:multiply;border-radius:6px;z-index:-1}
+#intro.go .hl{width:104%;transition:width 1.5s cubic-bezier(.5,0,.2,1) .5s}
+#intro .sub{display:block;margin-top:clamp(8px,1.4vw,18px);font:600 clamp(.62rem,1.3vw,1rem) var(--sans,system-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#7a7076);opacity:0;transition:opacity .7s 3s}
+#intro.go .sub{opacity:1}
+#intro svg.fr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#intro .dp{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+#intro.go .dp.f1{stroke:#B8325E;animation:idraw 1s ease-out 1.9s forwards}
+#intro.go .dp.f2{stroke:#221C20;animation:idraw .7s ease-out 2.7s forwards}
+#intro .sp{position:absolute;width:clamp(22px,3.6vw,48px);height:clamp(22px,3.6vw,48px);opacity:0;transform:scale(.2) rotate(-30deg)}
+#intro.go .sp{animation:ipop .6s cubic-bezier(.3,1.8,.5,1) forwards}
+#intro .sp svg{width:100%;height:100%;overflow:visible}
+#intro .s1{left:-1%;top:-2%;animation-delay:2.9s!important}#intro .s2{right:-1%;top:-1%;animation-delay:3.1s!important}#intro .s3{left:0;bottom:-3%;animation-delay:3.25s!important}#intro .s4{right:0;bottom:-4%;animation-delay:3.4s!important}
+#intro .skip{position:absolute;right:20px;bottom:20px;font:600 .8rem var(--sans,system-ui);color:var(--muted,#7a7076);padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2,#ddd)}
+#intro .skip:hover{color:var(--ink,#221C20)}
+@keyframes idraw{to{stroke-dashoffset:0}}
+@keyframes ipop{to{opacity:1;transform:scale(1) rotate(0)}}
+html.calm #intro .hl{background:rgba(217,165,90,.5)}
 </style></head>
 <body>
 <a class="skip" href="#work" data-home>Skip to work</a>
@@ -2321,7 +2352,7 @@ function states(t){
   if(t.closest('input,textarea,select')){root.classList.remove('cx-on');return}
   root.classList.add('cx-on');
   var d=t.closest('[data-cursor]');
-  if(t.closest('.note,.pol,.stk,.pnote,[draggable="true"]')){root.classList.add('cx-drag');txt='drag';}
+  if(t.closest('.stk')){root.classList.add('cx-link');txt='flip';}else if(t.closest('.note,.pol,.pnote,[draggable="true"]')){root.classList.add('cx-drag');txt='drag';}
   else if(t.closest('.icard')){root.classList.add('cx-case');txt=(d&&d.dataset.cursor)||'view case';}
   else if(t.closest('a,button,.chip,summary,label,[role="button"],[tabindex="0"]')){root.classList.add('cx-link');txt=(d&&d.dataset.cursor)||(t.closest('a[href^="mailto"]')?'say hi':t.closest('[data-chat]')?'ask Ray':t.closest('#syn')?'sort it!':'open');}
   else if(t.closest('p,li,h1,h2,h3,blockquote,.sub,.lede')){root.classList.add('cx-text')}
@@ -2397,5 +2428,17 @@ if(v==='b'){
 <button id="btt" type="button" aria-label="Back to top"><span class="ic"><b aria-hidden="true">&uarr;</b></span><span class="tx">back to top</span></button><script id="btt-js">(function(){var b=document.getElementById("btt"),t=false;
 function u(){t=false;var d=document.documentElement,h=Math.max(1,d.scrollHeight-innerHeight),p=Math.min(1,scrollY/h);b.classList.toggle("show",scrollY>500);}
 addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});u();
-b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("still");window.scrollTo({top:0,behavior:r?"auto":"smooth"})})})();</script></body>
+b.addEventListener("click",function(){var r=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("still");window.scrollTo({top:0,behavior:r?"auto":"smooth"})})})();</script><script id="open-js">(function(){var r=document.documentElement;
+function hero(){if(matchMedia("(prefers-reduced-motion:reduce)").matches||r.classList.contains("still"))return;
+ document.querySelectorAll("#wall .note").forEach(function(n,i){n.style.setProperty("--i",i)});r.classList.add("intro");setTimeout(function(){r.classList.remove("intro")},3400)}
+var seen=false;try{seen=sessionStorage.getItem("rs-intro")==="1"}catch(e){}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches||r.classList.contains("still")||seen||(location.hash&&location.hash.length>1)){hero();return}
+var sp='<svg viewBox="-16 -16 32 32"><path d="M0 -14 Q1.5 -1.5 14 0 Q1.5 1.5 0 14 Q-1.5 1.5 -14 0 Q-1.5 -1.5 0 -14Z" fill="%C" stroke="#221C20" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+var d=document.createElement("div");d.id="intro";d.setAttribute("role","presentation");
+d.innerHTML='<div class="wrap2"><svg class="fr" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="dp f1" pathLength="1" d="M1 3 Q25 1.5 50 2.4 Q76 1.4 99 3.2 Q100 20 98.8 37 Q75 38.6 50 37.4 Q25 38.8 1.2 37 Q0 20 1 3Z"/></svg><h1 class="nm" style="margin:0">Reshma Shirin<i class="hl"></i></h1><svg class="ul" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:62%;height:12px;margin:2px auto 0;overflow:visible"><path class="dp f2" pathLength="1" d="M0 5 Q30 9 60 3 T100 5"/></svg><span class="sub">UX/UI &amp; Interaction Designer</span><span class="sp s1">'+sp.replace("%C","#F3C46E")+'</span><span class="sp s2">'+sp.replace("%C","#F58AA8")+'</span><span class="sp s3">'+sp.replace("%C","#F58AA8")+'</span><span class="sp s4">'+sp.replace("%C","#F3C46E")+'</span></div><button class="skip" type="button">Skip</button>';
+document.body.appendChild(d);var prev=document.body.style.overflow;document.body.style.overflow="hidden";
+var done=false;function finish(){if(done)return;done=true;try{sessionStorage.setItem("rs-intro","1")}catch(e){}d.classList.add("out");document.body.style.overflow=prev;setTimeout(function(){d.remove();hero()},650)}
+requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("go")})});
+d.querySelector(".skip").addEventListener("click",finish);d.addEventListener("click",finish);addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter")finish()});
+setTimeout(finish,5200);})();</script></body>
 </html>
