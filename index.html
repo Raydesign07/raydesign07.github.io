@@ -789,7 +789,33 @@ html.still .orb{animation:none!important}
 #ix-open .ix-skip:hover{color:#221C20}
 @keyframes ixdraw{to{stroke-dashoffset:0}}
 @keyframes ixpop{to{opacity:1;transform:scale(1) rotate(0)}}
-</style></head>
+</style><style id="pulse-css">
+.cv-pls{--ca:#5948BD;--ca-deep:#4A3A9F;--ca-soft:rgba(89,72,189,.1)}
+.pv-pls{background:linear-gradient(165deg,#F7F8FA 0%,#EDE9FA 55%,#C9BFF0 100%);position:relative;overflow:hidden}
+.pv-pls .pl-word{position:absolute;left:7%;top:14%;font:700 clamp(1.6rem,4vw,2.8rem)/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.04em;color:#181B25}
+.pv-pls .pl-chain{position:absolute;left:7%;right:7%;bottom:14%;display:flex;justify-content:space-between;gap:6px}
+.pv-pls .pl-chain i{font-style:normal;font:600 clamp(.6rem,1.2vw,.82rem) "Hanken Grotesk",system-ui,sans-serif;color:#4A3A9F;background:#fff;border:1px solid #E2E5EB;border-radius:99px;padding:6px 12px;box-shadow:0 4px 10px rgba(89,72,189,.12)}
+.pv-pls .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.pl-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.pl-sw{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:12px;padding:10px;box-shadow:0 0 0 1px var(--line)}
+.pl-sw i{display:block;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);margin-bottom:8px}
+.pl-sw b{font-size:.84rem}.pl-sw em{font-style:normal;font-size:.76rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.sources-list a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.cv-pls .screen-grid{grid-template-columns:1fr!important}.pv-pls .pl-chain{flex-wrap:wrap;justify-content:flex-start}}
+</style><style id="pulse-mod-css">
+.pl-mods .pl-mod{display:flex;flex-direction:column;gap:0}
+.pl-mod .mod-img{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#F7F8FA,#EDE9FA);box-shadow:0 0 0 1px var(--line);margin-bottom:16px}
+.pl-mod .mod-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
+.pl-mod .mod-img:hover img{transform:scale(1.03)}
+.pl-mod .mod-ph{position:absolute;inset:0;display:grid;place-items:center;font:700 1.6rem var(--sans);color:#C9BFF0}
+</style><style id="plx-css">
+.case-view img:not(.cover-img){cursor:zoom-in}
+#plx{position:fixed;inset:0;z-index:99999;background:rgba(24,20,26,.88);display:none;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out}
+#plx.on{display:flex}
+#plx img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;box-shadow:0 20px 80px rgba(0,0,0,.5)}
+#plx button{position:absolute;top:18px;right:22px;border:0;border-radius:99px;padding:9px 16px;font:inherit;cursor:pointer}
+</style>
+</head>
 <body>
 <a class="skip" href="#work" data-home>Skip to work</a>
 
@@ -819,7 +845,7 @@ html.still .orb{animation:none!important}
 <div class="helps"><div class="helps-card"><span class="tape" aria-hidden="true"></span><h2>What I can help you with</h2><ul class="tags"><li>UX/UI Design</li><li>Interaction Design</li><li>Healthcare UX</li><li>MedTech</li><li>AR/VR</li><li>AI-assisted Design</li><li>User Research</li><li>Design Systems</li><li>Prototyping</li><li>Accessibility</li><li>Figma</li><li>Unity</li></ul><p class="worked">Experience with <b>Daimler AG</b>, <b>XR Labs</b> (Toyota, Amneal, Intel, Etisalat Dubai), <b>WoooW Reality</b> and <b>Growish Digital</b>.</p></div></div>
 
 <section class="sec" id="work"><div class="wrap">
-  <div class="sh"><div><span class="sh-k">selected work</span><h2>Here&rsquo;s where I&rsquo;ve done it</h2></div><div class="filter" role="group" aria-label="Filter by tag"><button aria-pressed="true" data-t="All">All</button><button aria-pressed="false" data-t="Healthcare">Healthcare</button><button aria-pressed="false" data-t="VR">VR</button><button aria-pressed="false" data-t="Mobile">Mobile</button><button aria-pressed="false" data-t="Commerce">Commerce</button><button aria-pressed="false" data-t="Web">Web</button><button aria-pressed="false" data-t="Fintech">Fintech</button><button aria-pressed="false" data-t="Speculative">Speculative</button><button aria-pressed="false" data-t="Visual">Visual</button><span class="n" id="fCount">6 of 6 cards</span></div></div>
+  <div class="sh"><div><span class="sh-k">selected work</span><h2>Here&rsquo;s where I&rsquo;ve done it</h2></div><div class="filter" role="group" aria-label="Filter by tag"><button aria-pressed="true" data-t="All">All</button><button aria-pressed="false" data-t="Healthcare">Healthcare</button><button aria-pressed="false" data-t="VR">VR</button><button aria-pressed="false" data-t="Mobile">Mobile</button><button aria-pressed="false" data-t="Commerce">Commerce</button><button aria-pressed="false" data-t="Web">Web</button><button aria-pressed="false" data-t="Fintech">Fintech</button><button aria-pressed="false" data-t="SaaS">SaaS</button><button aria-pressed="false" data-t="Speculative">Speculative</button><button aria-pressed="false" data-t="Visual">Visual</button><span class="n" id="fCount">6 of 6 cards</span></div></div>
   <div class="cards" id="cards"><a class="icard" id="card-vr" href="#/work/vr-migraine" data-tags="Healthcare VR" style="--r:-1.2deg">
   <span class="pin" aria-hidden="true"></span>
   <div class="img" style="background:linear-gradient(160deg,#2A2B52,#6A62A5)"><span class="code">VRM-01</span><img class="cover-img" src="photos/vr-05.jpg" alt="Moonlit Japanese garden from the VR environment" loading="lazy" onerror="this.remove()"></div>
@@ -840,6 +866,11 @@ html.still .orb{animation:none!important}
   <div class="img" style="background:linear-gradient(155deg,#1C1420,#3A2431)"><span class="code">ALB-04</span><img class="cover-img" src="photos/alibi-01.jpg" alt="Alibi landing page" loading="lazy" onerror="this.remove()"></div>
   <div class="bd"><p class="kk">FinTech · Ongoing project</p><h3>From an ordinary transaction to a clue you can carry</h3><p class="dd">Alibi turns bank statement data into monthly stories, spending clues and next-month watchlists.</p><p class="q">People can see where their money went. They rarely understand the behaviour behind it.</p><div class="pnotes"><span class="pnote" style="background:#FBF0D9">Starts with one month of statement data</span><span class="pnote" style="background:#FBF0D9">No account linking or bank API required</span><span class="pnote" style="background:#FBF0D9">Monthly stories, not budgeting rules</span></div>
   <div class="ft"><span class="st" style="--sc:#3E7CA8"><i></i>Ongoing, live site</span><span class="go">Open <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+</a><a class="icard" id="card-pls" href="#/work/pulse" data-tags="SaaS AI" style="--r:-0.7deg">
+  <span class="pin" aria-hidden="true"></span>
+  <div class="img" style="background:linear-gradient(160deg,#EDE9FA,#5948BD)"><span class="code">PLS-05</span><img class="cover-img" src="photos/pulse-03-ai-synthesis.jpg" alt="Pulse AI synthesis review screen" loading="lazy" onerror="this.remove()"></div>
+  <div class="bd"><p class="kk">Enterprise SaaS · Independent concept</p><h3>Pulse: research intelligence</h3><p class="dd">A research workspace connecting interview evidence to human-reviewed insights and accountable product decisions.</p><p class="q">How might we close the loop between research evidence and product decisions?</p><div class="pnotes"><span class="pnote" style="background:#EDE9FA">Evidence to decision lifecycle</span><span class="pnote" style="background:#EDE9FA">AI drafts, human-verified</span><span class="pnote" style="background:#EDE9FA">Desktop-first Figma prototype</span></div>
+  <div class="ft"><span class="st" style="--sc:#8D7AC0"><i></i>Concept, not yet validated</span><span class="go">Open <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
 </a><a class="icard" id="card-wtr" href="#/work/water-tourism" data-tags="Speculative" style="--r:-0.9deg">
   <span class="pin" aria-hidden="true"></span>
   <div class="img" style="background:linear-gradient(165deg,#CFE3F1,#3E6F95)"><span class="code">WTR-05</span><img class="cover-img" src="photos/water-06.jpg" alt="Water Tourism Fest concept" loading="lazy" onerror="this.remove()"></div>
@@ -1229,7 +1260,7 @@ html.still .orb{animation:none!important}
   <div class="cs-body-wrap">
     <div class="container">
       <p class="case-pull">Design thesis: recovery should feel like a sequence of manageable daily actions, not a second discharge document.</p>
-      <p style="margin:-18px 0 34px"><a class="btn btn--ghost" href="https://www.figma.com/design/T2HDowyAcYOHEExSsmYEiy/Healthcare-app--Community-?node-id=146-13" target="_blank" rel="noopener">View the Figma file &nearr;</a></p>
+      
 
       <div class="cs-sub">
         <span class="mono-label">01 &middot; the challenge</span>
@@ -1854,6 +1885,159 @@ html.still .orb{animation:none!important}
     <div class="cs-next-card">
       <div>
         <span class="k">next stop</span>
+        <h3>Pulse</h3>
+        <p>A concept for a research workspace that links evidence, verified insights and product decisions.</p>
+      </div>
+      <a class="btn" href="#/work/pulse">Step inside &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CASE VIEW · PULSE: research intelligence (independent concept)
+     ============================================================ -->
+<div class="view case-view cv-pls" id="view-pls">
+  <header class="cs-hero">
+    <div class="container">
+      <a class="cs-back" href="#work" data-home>&larr; back to work</a>
+      <span class="meta">PLS &middot; <b>RESHMA</b> &middot; Enterprise SaaS &middot; Independent concept</span>
+      <h1>Good research. <em>Better decisions.</em></h1>
+      <p class="tagline hand-note">research that keeps its context</p>
+      <p class="lede">Pulse is a research workspace concept that connects interview evidence, human-verified insights and accountable product decisions, so a team can see why a decision was made and whether it helped.</p>
+      <div class="cs-meta-row">
+        <div><span class="k">project type</span>Independent, AI-assisted B2B SaaS concept</div>
+        <div><span class="k">my role</span>Initiated the concept and designed the Figma screens. Desk research and documentation were AI-assisted</div>
+        <div><span class="k">status</span>Design stage. No field research or measured impact yet</div>
+        <div><span class="k">format</span>Desktop-first Figma prototype</div>
+      </div>
+      <div class="cs-chips"><span>Product strategy</span><span>Research operations</span><span>Human&ndash;AI interaction</span><span>Complex workflows</span><span>Figma</span></div>
+      <p style="margin:-8px 0 26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--ghost" href="pulse-case-study.pdf" target="_blank" rel="noopener">Case study PDF</a></p>
+      <div class="cs-banner"><div class="scene pv-pls"><span class="pl-word">pulse.</span><div class="pl-chain"><i>Plan</i><i>Recruit</i><i>Capture</i><i>Verify</i><i>Decide</i><i>Measure</i></div><img class="cover-img" src="photos/pulse-03-ai-synthesis.jpg" alt="Pulse AI synthesis review screen" onerror="this.remove()"></div></div>
+    </div>
+  </header>
+  <div class="cs-body-wrap">
+    <div class="container">
+      <p class="case-pull">"How might we help small product teams move from raw evidence to reviewed insights and decisions with clear ownership, while preserving uncertainty and privacy?"</p>
+
+      <div class="cs-sub">
+        <span class="mono-label">the challenge &middot; a hypothesis</span>
+        <h3>Research can <em>lose its context.</em></h3>
+        <p class="sub-lede">When findings move between interview notes, synthesis documents and roadmaps, teams may struggle to trace why a decision was made or whether it helped. This is a problem hypothesis, not yet confirmed by interviews.</p>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-card"><span class="n">01</span><h5>Audience</h5><p>Small product teams: UX researchers, product designers, product managers and research or design leads. A proposed segment, not yet validated.</p></div>
+        <div class="mini-card"><span class="n">02</span><h5>Scope</h5><p>Desktop-first B2B SaaS covering the research workspace, recruitment, synthesis, repository, decision records, outcomes and governance.</p></div>
+        <div class="mini-card"><span class="n">03</span><h5>Deliverable</h5><p>An editable Figma concept: 23 application frames across iterations, plus a discovery board, with 68 prototype connections reported. It is not a live application.</p></div>
+      </div>
+
+      <div class="cs-sub">
+        <span class="mono-label">discovery &middot; desk research</span>
+        <h3>What the market <em>already does well.</em></h3>
+        <p class="sub-lede">Desk research reviewed on 9 December 2026. Competitor capabilities are not evidence of unmet user demand, so Pulse does not claim a unique market gap. The opportunity hypothesis is to make the review, decision and outcome handoff explicit and easy to audit.</p>
+      </div>
+      <div class="insight-list"><div class="insight-row"><span class="n">1</span><h5><a href="https://dovetail.com/changelog/citations-for-contextual-chat/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Dovetail</a></h5><p class="opp"><b>documented capability · </b>Cited AI responses and links to source evidence. <br><span style="color:var(--muted)">Design implication: Preserve provenance; citations alone are not a differentiator.</span></p></div><div class="insight-row"><span class="n">2</span><h5><a href="https://condens.io/help/how-to-guides/best-practices/ai-search-and-analysis/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Condens</a></h5><p class="opp"><b>documented capability · </b>AI search across research and related highlights. <br><span style="color:var(--muted)">Design implication: Support retrieval and evidence reuse across studies.</span></p></div><div class="insight-row"><span class="n">3</span><h5><a href="https://help.looppanel.com/en/articles/11009985-how-to-auto-analyze-on-looppanel" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Looppanel</a></h5><p class="opp"><b>documented capability · </b>AI-generated analysis with transcript and video citations. <br><span style="color:var(--muted)">Design implication: Let researchers verify and amend generated claims.</span></p></div><div class="insight-row"><span class="n">4</span><h5><a href="https://cms.greatquestion.co/roles/research-operations" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Great Question</a></h5><p class="opp"><b>documented capability · </b>Recruitment, scheduling, consent and research operations. <br><span style="color:var(--muted)">Design implication: Include participant governance in the workflow.</span></p></div><div class="insight-row"><span class="n">5</span><h5><a href="https://support.productboard.com/hc/en-us/articles/360056354514-Link-feedback-to-feature-ideas-via-insights" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Productboard</a></h5><p class="opp"><b>documented capability · </b>Links customer feedback to feature ideas and product work. <br><span style="color:var(--muted)">Design implication: Connect insights to decisions and follow-up accountability.</span></p></div></div>
+      <div class="case-grid" style="margin-top:28px">
+        <div><div class="case-block"><h4>planned primary research &middot; pending</h4><p>10 exploratory interviews: 3 UX researchers, 3 product designers, 2 product managers and 2 research or design leads, across different team sizes. Each is a 20&ndash;30 minute recent-project walkthrough with consent. None of this has been done yet, and there are no interview findings.</p></div></div>
+        <div><div class="case-block"><h4>what the interviews would test</h4><p>How evidence is retrieved, how AI findings are verified, what happens when feedback conflicts, who owns the resulting decision and how follow-up is tracked. The MVP would be revised if these hypotheses fail. Framework: the ResearchOps study guide from <a href="https://www.nngroup.com/articles/research-ops-study-guide/" target="_blank" rel="noopener" style="text-decoration:underline">Nielsen Norman Group</a>.</p></div></div>
+      </div>
+
+      <div class="cs-sub">
+        <span class="mono-label">product strategy</span>
+        <h3>One lifecycle, <em>multiple roles.</em></h3>
+        <p class="sub-lede">A shared workspace with role-specific access and a traceable chain of evidence from the study plan to the outcome review.</p>
+      </div>
+      <div class="flow-box"><div class="flow-chain">
+        <span class="fstep">Plan: study objectives</span><span class="farr">&rarr;</span><span class="fstep">Recruit: screen and consent</span><span class="farr">&rarr;</span><span class="fstep">Capture: interview excerpts</span><span class="farr">&rarr;</span><span class="fstep">Verify: AI draft review</span><span class="farr">&rarr;</span><span class="fstep">Decide: owner and rationale</span><span class="farr">&rarr;</span><span class="fdone">Measure: outcome review &check;</span>
+      </div></div>
+      <div class="stage-grid" style="margin-top:28px">
+        <div class="stage"><b>Researcher</b><span class="emo">conduct, verify, publish</span><p>Runs the study and verifies and publishes insights. Sensitive data only when authorised.</p></div>
+        <div class="stage"><b>Designer</b><span class="emo">find evidence</span><p>Finds evidence and explores opportunities. Sees anonymised findings by default.</p></div>
+        <div class="stage"><b>Product manager</b><span class="emo">decide and evaluate</span><p>Records decisions and evaluates outcomes, within permitted evidence and decision controls.</p></div>
+        <div class="stage"><b>Admin or lead</b><span class="emo">govern</span><p>Manages policies, users and governance. Participant access is controlled separately.</p></div>
+      </div>
+      <div class="case-grid" style="margin-top:28px">
+        <div><div class="case-block"><h4>mvp focus</h4><p>Capture evidence, review AI themes, publish insights and record decisions. Supporting modules make the concept navigable and credible.</p></div></div>
+        <div><div class="case-block"><h4>scope boundary</h4><p>Authentication, search, recruitment, AI and governance are simulated UI states, not working services. Billing, audit and integrations are future work.</p></div></div>
+      </div>
+
+      <div class="cs-sub">
+        <span class="mono-label">signature workflow &middot; illustrative scenario / demo data</span>
+        <h3>From transcript to <em>product decision.</em></h3>
+        <p class="sub-lede">One continuous onboarding study, told in six screens. The participants, quotations, dates and counts in the screens are synthetic. An interview excerpt becomes an AI draft theme, a verified insight, decision D-014 and a planned outcome measure. Baseline and target are not established.</p>
+      </div>
+      <div class="pl-proto" style="margin:0 0 28px">
+        <span class="mono-label">prototype &middot; three flows, 13 screens</span>
+        <div class="frame-web" style="margin-top:10px"><div class="scr-web"><img src="photos/pulse-prototype.jpg" alt="Pulse prototype map showing three flows across 13 screens: onboarding, research repository and workspace settings" loading="lazy"></div></div>
+        <p style="margin-top:10px;font-size:.88rem;color:var(--muted)">Flow 1 covers sign in to team invites, Flow 2 covers participants to the research repository, Flow 3 covers search to workspace settings. Select the image to enlarge it.</p>
+      </div>
+      <div class="screen-grid landscape" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">01</span></div><img src="photos/pulse-01-overview.jpg" alt="Pulse study overview screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>Study overview</b><p>Keeps the objective, progress, interviews and consent status of a study in one place.</p></div>
+        </div><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">02</span></div><img src="photos/pulse-02-interview.jpg" alt="Pulse interview studio screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>Interview studio</b><p>Select a transcript passage, tag it and keep the timestamped excerpt as evidence.</p></div>
+        </div><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">03</span></div><img src="photos/pulse-03-ai-synthesis.jpg" alt="Pulse ai synthesis review screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>AI synthesis review</b><p>AI draft themes are marked review required, with a counterexample and the source beside them.</p></div>
+        </div><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">04</span></div><img src="photos/pulse-04-insight.jpg" alt="Pulse published insight screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>Published insight</b><p>The verified claim is limited to the sample it came from and links back to its sources.</p></div>
+        </div><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">05</span></div><img src="photos/pulse-05-decision.jpg" alt="Pulse decision detail screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>Decision detail</b><p>Rationale, trade-offs and a named owner are recorded with the decision.</p></div>
+        </div><div class="screen-tile">
+          <div class="frame-web"><div class="scr-web"><div class="ph-scr"><span class="sn">06</span></div><img src="photos/pulse-06-impact.jpg" alt="Pulse impact tracking screen" loading="lazy" onerror="this.remove()"></div></div>
+          <div class="s-cap"><b>Impact tracking</b><p>The outcome measure is planned. Baseline and target are unknown, so no improvement is claimed.</p></div>
+        </div></div>
+
+      <div class="cs-sub">
+        <span class="mono-label">human&ndash;ai interaction</span>
+        <h3>Make AI reviewable, <em>not authoritative.</em></h3>
+        <p class="sub-lede">The AI synthesis screen shows the suggested theme, a counterexample and the source evidence in one view, with explicit researcher verification before anything is published.</p>
+      </div>
+      <div class="find-list">
+        <div class="find"><span class="tag t-friction">provenance</span><p>Every claim opens its original source excerpt. <b>Citations alone are not a differentiator, so the review step matters more.</b></p></div>
+        <div class="find"><span class="tag t-friction">counterexamples</span><p>A returning user who expected verification is shown beside the draft theme, so uncertainty stays visible.</p></div>
+        <div class="find"><span class="tag t-friction">context</span><p>The sample is kept with the claim: "6 excerpts from 4 people", never a general statement.</p></div>
+        <div class="find"><span class="tag t-friction">accountability</span><p>An AI draft cannot become a published insight without a researcher choosing to verify it, edit it or reject it.</p></div>
+      </div>
+
+      <div class="cs-sub">
+        <span class="mono-label">supporting saas modules</span>
+        <h3>The rest of the <em>product experience.</em></h3>
+        <p class="sub-lede">Designed as editable UI concepts, so not every control has an interactive state. Select a screen to enlarge it.</p>
+      </div>
+      <div class="mini-grid pl-mods"><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">01</span><img src="photos/pulse-m1-onboarding.jpg" alt="Pulse access and onboarding screen" loading="lazy" onerror="this.remove()"></div><span class="n">01</span><h5>Access &amp; onboarding</h5><p>Sign in, account creation, workspace setup and team invites.</p></div><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">02</span><img src="photos/pulse-m2-recruitment.jpg" alt="Pulse recruitment screen" loading="lazy" onerror="this.remove()"></div><span class="n">02</span><h5>Recruitment</h5><p>Participant directory, screening campaign and participant profile.</p></div><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">03</span><img src="photos/pulse-m3-directory.jpg" alt="Pulse participant directory screen" loading="lazy" onerror="this.remove()"></div><span class="n">03</span><h5>Participant directory</h5><p>Recruit, screen and track consent across studies.</p></div><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">04</span><img src="photos/pulse-m4-search.jpg" alt="Pulse interview studio screen" loading="lazy" onerror="this.remove()"></div><span class="n">04</span><h5>Advanced search</h5><p>Filters, review status and saved views across the repository.</p></div><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">05</span><img src="photos/pulse-m5-library.jpg" alt="Pulse research library screen" loading="lazy" onerror="this.remove()"></div><span class="n">05</span><h5>Research library</h5><p>Collections, verified findings, saved views and search filters.</p></div><div class="mini-card pl-mod"><div class="mod-img"><span class="mod-ph">06</span><img src="photos/pulse-m6-governance.jpg" alt="Pulse governance screen" loading="lazy" onerror="this.remove()"></div><span class="n">06</span><h5>Governance</h5><p>Workspace defaults, member roles, privacy and retention.</p></div></div>
+
+      <div class="cs-sub">
+        <span class="mono-label">design foundations</span>
+        <h3>Quiet surfaces. <em>Clear hierarchy.</em></h3>
+        <p class="sub-lede">Inter typography, semantic status colours and a component-based UI. Accessibility is a design intention here, not a certified result.</p>
+      </div>
+      <div class="pl-swatches"><span class="pl-sw"><i style="background:#181B25"></i><b>Ink</b><em>#181B25</em></span><span class="pl-sw"><i style="background:#5948BD"></i><b>Iris</b><em>#5948BD</em></span><span class="pl-sw"><i style="background:#EDE9FA"></i><b>Selection</b><em>#EDE9FA</em></span><span class="pl-sw"><i style="background:#F7F8FA"></i><b>Canvas</b><em>#F7F8FA</em></span><span class="pl-sw"><i style="background:#FFFFFF"></i><b>Surface</b><em>#FFFFFF</em></span><span class="pl-sw"><i style="background:#E2E5EB"></i><b>Border</b><em>#E2E5EB</em></span><span class="pl-sw"><i style="background:#23795D"></i><b>Verified</b><em>#23795D</em></span><span class="pl-sw"><i style="background:#855611"></i><b>Review</b><em>#855611</em></span></div>
+      <div class="case-grid" style="margin-top:24px">
+        <div><div class="case-block"><h4>type and spacing</h4><p>Inter. Section heading 20 px, body 14 px, caption 12 px. An 8-point spacing direction and a 12 px card radius.</p></div></div>
+        <div><div class="case-block"><h4>components and states</h4><p>12 reusable components reported across pages and 14 original variables. Semantic Verified and Needs review states. Accessibility audit and component variants are still pending.</p></div></div>
+      </div>
+
+      <div class="cs-sub">
+        <span class="mono-label">validation &amp; reflection</span>
+        <h3>What is designed, and <em>what remains unproven.</em></h3>
+        <p class="sub-lede">No performance results are claimed. This is the planned validation.</p>
+      </div>
+      <div class="insight-list"><div class="insight-row"><span class="n">1</span><h5>Evidence retrieval time</h5><p class="opp"><b>baseline pending · </b>Timed tasks locating a specific source excerpt.</p></div><div class="insight-row"><span class="n">2</span><h5>AI verification accuracy</h5><p class="opp"><b>test pending · </b>Seed incorrect claims and counterexamples, then assess whether they are caught.</p></div><div class="insight-row"><span class="n">3</span><h5>Decision traceability</h5><p class="opp"><b>test pending · </b>Check whether users can link a source, owner and rationale.</p></div><div class="insight-row"><span class="n">4</span><h5>Task completion and SUS</h5><p class="opp"><b>test pending · </b>Moderated usability tasks plus a perceived-usability survey.</p></div><div class="insight-row"><span class="n">5</span><h5>Product outcome</h5><p class="opp"><b>not implemented · </b>Evaluate eligible cohorts after implementation and document confounds.</p></div></div>
+      <div class="case-grid" style="margin-top:28px">
+        <div><div class="case-block"><h4>completed</h4><p>A design artifact: 3 Figma pages and 23 application frames including iterations, with 68 prototype links reported and a discovery board.</p></div></div>
+        <div><div class="case-block"><h4>still to validate</h4><p>Primary interviews, usability and accessibility tests, responsive states, full cross-module navigation and a backend. There is no impact claim.</p></div></div>
+      </div>
+      <div class="sources-list" style="margin-top:22px;font-size:.84rem;color:var(--muted)">Source notes: <a href="https://dovetail.com/changelog/citations-for-contextual-chat/" target="_blank" rel="noopener">Dovetail</a> &middot; <a href="https://condens.io/help/how-to-guides/best-practices/ai-search-and-analysis/" target="_blank" rel="noopener">Condens</a> &middot; <a href="https://help.looppanel.com/en/articles/11009985-how-to-auto-analyze-on-looppanel" target="_blank" rel="noopener">Looppanel</a> &middot; <a href="https://cms.greatquestion.co/roles/research-operations" target="_blank" rel="noopener">Great Question</a> &middot; <a href="https://support.productboard.com/hc/en-us/articles/360056354514-Link-feedback-to-feature-ideas-via-insights" target="_blank" rel="noopener">Productboard</a> &middot; <a href="https://www.nngroup.com/articles/research-ops-study-guide/" target="_blank" rel="noopener">Nielsen Norman Group</a></div>
+      <p class="case-note">independent concept initiated by me, with the Figma designs made by me. Desk research and documentation were AI-assisted. The scenario, participants and data in the screens are illustrative demo data. No user interviews or production deployment are claimed.</p>
+    </div>
+  </div>
+  <div class="cs-next">
+    <div class="cs-next-card">
+      <div>
+        <span class="k">next stop</span>
         <h3>Beyond Design</h3>
         <p>Social creatives, illustrations and experiments made for the joy of it.</p>
       </div>
@@ -1938,6 +2122,10 @@ html.still .orb{animation:none!important}
         <div class="poster-tile">
           <img src="photos/burgundy-02.jpg" alt="Burgundy Coffee ambient glow board with wall texture, lamp and plant" loading="lazy" onerror="this.remove()">
           <div class="s-cap"><b>Ambient glow</b><span class="client-tag">Client project &middot; Growish Digital</span><p>A four-up mood board in burgundy and brass: textured wall, lamp-lit table, branded napkin box and a splash of green.</p></div>
+        </div>
+        <div class="poster-tile">
+          <img src="photos/burgundy-03.jpg" alt="Burgundy Coffee social post: Name our Mascot, with a fox in a burgundy waistcoat holding an espresso cup" loading="lazy" onerror="this.remove()">
+          <div class="s-cap"><b>Name our mascot</b><span class="client-tag">Client project &middot; Growish Digital</span><p>A social post inviting followers to name the Burgundy Coffee fox mascot, with the best name winning an invitation to the opening.</p></div>
         </div>
       </div>
 
@@ -2102,6 +2290,7 @@ html.still .orb{animation:none!important}
   /* ---------- Ray: chatbot ---------- */
   var EMAIL="mailto:reshma.shirin07@gmail.com";
   var KB=[
+    {k:["pulse","research intelligence","saas","b2b","enterprise","research ops","researchops","ai synthesis"],a:"Pulse is her independent B2B SaaS concept: a research workspace that links interview evidence, human-verified insights and product decisions. It is a desktop Figma prototype with demo data. No interviews or usability tests have been run yet, and she says so on the page.",l:["Open Pulse","#/work/pulse"]},
     {k:["60 seconds","impress","30 seconds","quick","short on time","in a hurry"],a:"Fast version: First Class Honours MSc in Interaction & Experience Design, a VR thesis tested with real migraine sufferers, healthcare and fintech case studies, and a Visual & Graphic Designer role at Growish Digital. Start with the thesis.",l:["Open VR for migraine","#/work/vr-migraine"]},
     {k:["2 minutes","two minutes","few minutes","10 minutes","ten minutes","plenty of time"],a:"Take the tour: it walks the whole page in about a minute. Then open one case study (MedCare or Alibi are good) and read the Challenge, Research and Solution tabs.",act:"tour"},
     {k:["design brain","how does she think","how she thinks","inside her","simple"],a:"Six principles: start with the worst moment, flows before screens, words are interface, constraints are the brief, evidence over aesthetics debates, and everything is figureoutable.",l:["See how she thinks","#think"]},
@@ -2140,7 +2329,7 @@ html.still .orb{animation:none!important}
   ];
   var SUG=["I have 60 seconds. Impress me.","Inside her design brain","Beyond the pixels","The ideas that didn't survive","How was this world built?","Surprise me, Ray!"];
   var SURP=["Hidden detail: calm mode exists because light was the trigger people named most in her migraine research.","Try the keyboard: Escape closes me, the tour, and the accessibility panel.","Seven portfolio concepts were binned before this one. Ask me about them.","Her toolkit goes from Figma to Unity, Blender and Maya, so she can prototype a VR room as well as a checkout."];
-  var CASESUG={"view-vrm":["Tell me about the VR thesis","What did the research find?","What is calm mode?"],"view-med":["Tell me about MedCare","Healthcare experience?","See the toolkit"],"view-vrs":["Tell me about Vérasa","How does checkout work?","See the toolkit"],"view-alb":["Tell me about Alibi","Is finance new for her?","See the toolkit"],"view-wtr":["Tell me about Water Tourism","What is speculative design?"],"view-byd":["Tell me about her creative work","Which tools does she use?"]};
+  var CASESUG={"view-pls":["Tell me about Pulse","Is Pulse user-tested?","Is Pulse a real product?"],"view-vrm":["Tell me about the VR thesis","What did the research find?","What is calm mode?"],"view-med":["Tell me about MedCare","Healthcare experience?","See the toolkit"],"view-vrs":["Tell me about Vérasa","How does checkout work?","See the toolkit"],"view-alb":["Tell me about Alibi","Is finance new for her?","See the toolkit"],"view-wtr":["Tell me about Water Tourism","What is speculative design?"],"view-byd":["Tell me about her creative work","Which tools does she use?"]};
   var log=$("#rayLog"),sug=$("#raySug"),form=$("#rayForm"),input=$("#rayInput"),panel=$("#rayPanel"),ray=$("#ray"),launch=$("#rayLaunch"),greeted=false;
   function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
   function add(who,text,link,act){
@@ -2209,7 +2398,7 @@ html.still .orb{animation:none!important}
   document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(tour)return endTour();if(!pop.hidden)return openA11y(false);if(ray.dataset.open==="true")openChat(false);});
 
   /* ---------- router ---------- */
-  var routes={"#/work/vr-migraine":"view-vrm","#/work/medcare":"view-med","#/work/verasa":"view-vrs","#/work/alibi":"view-alb","#/work/water-tourism":"view-wtr","#/work/beyond":"view-byd"};
+  var routes={"#/work/vr-migraine":"view-vrm","#/work/medcare":"view-med","#/work/verasa":"view-vrs","#/work/alibi":"view-alb","#/work/pulse":"view-pls","#/work/water-tourism":"view-wtr","#/work/beyond":"view-byd"};
   var views=$$(".view");
   function show(id){views.forEach(function(v){v.classList.toggle("active",v.id===id)});window.scrollTo(0,0);R.view=id;}
   function route(){
@@ -2231,6 +2420,7 @@ html.still .orb{animation:none!important}
       "view-vrm":function(v){var c=v.querySelectorAll(".cs-sub");return [c[0],c[2],c[5],c[c.length-1]]},
       "view-med":function(v){var c=v.querySelectorAll(".cs-sub");return [c[0],c[1],c[4],c[c.length-1]]},
       "view-vrs":function(v){var c=v.querySelectorAll(".cs-sub");return [c[0],c[1],c[5],c[c.length-1]]},
+      "view-pls":function(v){var c=v.querySelectorAll(".cs-sub");return [c[0],c[1],c[3],c[7]]},
       "view-alb":function(v){var b=v.querySelectorAll(".case-block"),c=v.querySelectorAll(".cs-sub");return [b[0],b[1],c[0],b[2]]},
       "view-wtr":function(v){var c=v.querySelectorAll(".cs-sub"),g=v.querySelectorAll(".case-grid");return [c[0],c[1],c[3],g[g.length-1]]},
       "view-byd":function(v){var c=v.querySelectorAll(".cs-sub");return [c[0],c[1],c[2],c[3],c[4]]}
@@ -2433,5 +2623,13 @@ document.body.appendChild(d);var prev=document.body.style.overflow;document.body
 var done=false;function finish(){if(done)return;done=true;try{sessionStorage.setItem("rs-intro","1")}catch(e){}d.classList.add("ix-out");document.body.style.overflow=prev;setTimeout(function(){d.remove()},850)}
 setTimeout(function(){d.classList.add("ix-go")},60);
 d.addEventListener("click",finish);addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter")finish()});
-setTimeout(finish,5400);})();</script></body>
+setTimeout(finish,5400);})();</script><script id="plx-js">
+(function(){var b=document.createElement("div");b.id="plx";b.innerHTML='<button type="button" aria-label="Close">Close</button><img alt="">';document.body.appendChild(b);
+var im=b.querySelector("img");
+function close(){b.classList.remove("on")}
+document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="IMG"&&t.closest(".case-view")&&!t.closest(".cs-banner,.cs-next")&&!t.classList.contains("cover-img")){im.src=t.src;im.alt=t.alt;b.classList.add("on")}else if(b.classList.contains("on")&&b.contains(t))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+})();
+</script>
+</body>
 </html>
